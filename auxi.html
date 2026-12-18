@@ -1,301 +1,450 @@
-<!DOCTYPE html><html lang="zh-HK"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>粤语语气助词解析</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>粤语语气助词</title>
     <style>
-        /* 定义浅色模式（默认）的柔和颜色变量 */
         :root {
-            --bg-color: #F7F6F3;
-            --text-color: #4A4A4A;
-            --card-bg: #FFFFFF;
-            --card-border: #EAE8E3;
-            --heading-color: #5C7A74;
-            --tip-bg: #EDF1F0;
-            --tip-border: #D5E0DE;
-            --combo-bg: #FAFAFA;
-            --combo-border: #F0F0F0;
-            --meaning-text: #666666;
-            --example-text: #6B7280;
-            --mandarin-text: #6B8299;
-            
-            --tag-laa3-bg: #F0E6EA; --tag-laa3-text: #8A5A6E;
-            --tag-laa1-bg: #E6F0EA; --tag-laa1-text: #5A8A6E;
-            --tag-gaa3-bg: #E6EAF0; --tag-gaa3-text: #5A6E8A;
-            --tag-aa3-bg: #F0EFE6;  --tag-aa3-text: #8A825A;
-            
-            --play-btn: #8BA39E;
-            --play-btn-hover: #5C7A74;
-            --border-line: #E5E7EB;
+            --bg: #f5f5f5;
+            --fg: #26272c;
+            --bg-color: #f7f6f2; 
+            --text-color: #4a4a4a; 
+            --card-bg: #ffffff;
+            --border-color: #e2dfd8;
+            --accent-color: #7b9086; 
+            --tag-bg: #eef1ef;
+            --tag-text: #5a6b63;
+            --btn-bg: #e4e9e6;
+            --btn-hover: #d1dcd6;
+            --toast-bg: #f8d7da;
+            --toast-text: #721c24;
         }
 
-        /* 定义深色模式的柔和颜色变量，避免纯黑和高对比度度 */
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg-color: #1A1C1E;
-                --text-color: #C9D1D9;
-                --card-bg: #222528;
-                --card-border: #30363D;
-                --heading-color: #7CA39B;
-                --tip-bg: #262B2A;
-                --tip-border: #3A4744;
-                --combo-bg: #2A2D31;
-                --combo-border: #383D43;
-                --meaning-text: #9CA3AF;
-                --example-text: #8B949E;
-                --mandarin-text: #85A0B5;
-                
-                --tag-laa3-bg: #3D2B33; --tag-laa3-text: #D6A3B8;
-                --tag-laa1-bg: #2B3D33; --tag-laa1-text: #A3D6B8;
-                --tag-gaa3-bg: #2B333D; --tag-gaa3-text: #A3B8D6;
-                --tag-aa3-bg: #3D3A2B;  --tag-aa3-text: #D6CDA3;
-                
-                --play-btn: #6B827D;
-                --play-btn-hover: #9CB5AF;
-                --border-line: #30363D;
+                --bg: #26272c;
+                --fg: #f5f5f5;
+                --bg-color: #2c2d30;
+                --text-color: #dcdcdc;
+                --card-bg: #36383b;
+                --border-color: #4a4c50;
+                --accent-color: #8da399;
+                --tag-bg: #424549;
+                --tag-text: #b0c4ba;
+                --btn-bg: #4a4f4c;
+                --btn-hover: #5c635f;
+                --toast-bg: #4a2c2f;
+                --toast-text: #e6a8af;
             }
         }
 
-        /* 应用变量到全局样式 */
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
+            margin: 0;
+            padding: 20px;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
-        
-        .heading-text { color: var(--heading-color); }
-        .meaning-text { color: var(--meaning-text); }
-        .example-text { color: var(--example-text); }
-        .border-line { border-color: var(--border-line); }
-        
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 0.95em;
+            opacity: 0.85;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-weight: 500;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.3em;
+        }
+
         .card {
             background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        .tip-box {
-            background-color: var(--tip-bg);
-            border: 1px solid var(--tip-border);
-        }
-        
-        .combo-box {
-            background-color: var(--combo-bg);
-            border: 1px solid var(--combo-border);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
         }
 
-        .particle-tag {
+        .sentence {
+            margin: 8px 0;
+            display: flex;
+            align-items: center; /* 垂直居中对齐 */
+            flex-wrap: wrap;
+            gap: 8px; /* 元素之间的间距 */
+        }
+
+        .label {
             display: inline-block;
-            padding: 2px 8px;
+            background-color: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 3px 10px;
             border-radius: 6px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            font-size: 0.85em;
+            min-width: 45px;
+            text-align: center;
         }
         
-        .tag-laa3 { background-color: var(--tag-laa3-bg); color: var(--tag-laa3-text); }
-        .tag-laa1 { background-color: var(--tag-laa1-bg); color: var(--tag-laa1-text); }
-        .tag-gaa3 { background-color: var(--tag-gaa3-bg); color: var(--tag-gaa3-text); }
-        .tag-aa3  { background-color: var(--tag-aa3-bg); color: var(--tag-aa3-text); }
-        
+        .text-content {
+            font-size: 0.95em;
+            flex-grow: 1;
+        }
+
+        /* 播放按钮样式 */
         .play-btn {
-            color: var(--play-btn);
-            transition: color 0.2s;
+            background-color: var(--btn-bg);
+            color: var(--tag-text);
+            border: none;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 0.85em;
             cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
         }
+
         .play-btn:hover {
-            color: var(--play-btn-hover);
+            background-color: var(--btn-hover);
         }
+
+        .play-btn:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--toast-bg);
+            color: var(--toast-text);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        #toast.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+    /* Header CSS */
+    #navbar {
+      background: var(--bg);
+      padding: 0.75rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    #navbar nav {
+      position: absolute;
+      right: 2rem;
+      display: flex;
+      gap: 20px;
+    }
+
+    #navbar .title {
+      color: var(--fg);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-left: 0;
+    }
+
+    #navbar a {
+      text-decoration: none;
+      color: var(--fg);
+      font-size: 1.0rem;
+      font-weight: 500;
+      margin-left: 0;
+    }
+
+    .home-icon {
+      width: 43px;
+      height: 43px;
+      background: gba(255,255,255,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid;
+    }
         
-        .mandarin-text {
-            color: var(--mandarin-text);
-            font-size: 0.875rem;
-            margin-top: 2px;
-        }
+    .home-icon:hover {
+      background: lightgreen;
+      border-color: lightgreen;
+      transform: translateY(-2px);
+    }
+        
+    .home-icon svg {
+      width: 43px;
+      height: 43px;
+      fill: #0ea5e9;
+    }
+
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body>
 
-    <div class="max-w-5xl mx-auto">
-        <!-- 头部 -->
-        <header class="mb-10 text-center">
-            <h1 class="text-3xl font-bold mb-3 heading-text">粤语语气助词解析</h1>
-            <p class="example-text text-sm">点击播放图示即可收听预先录制的粤语发音</p>
-        </header>
+<div class="container">
 
-        <!-- 内容区将由JS动态生成以保持结构整洁 -->
-        <div id="content-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            <!-- 卡片容器 -->
+    <header id="navbar">
+    <div class="title">&#9322 粤语语气助词</div>
+      <nav>
+        <div>
+          <a href="https://cantogo.github.io" class="home-icon" title="轻轻松松、快快乐乐学粤语">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path>
+            </svg>
+          </a>
         </div>
+      </nav>
+    </header>
 
-        <!-- 总结小秘方 -->
-        <div class="tip-box rounded-xl p-6 mb-10">
-            <h2 class="text-xl font-bold heading-text mb-4 flex items-center">
-                <i class="fas fa-lightbulb mr-2"></i> 总结小秘方 (规律记忆)
-            </h2>
-            <ul class="space-y-3 text-sm md:text-base">
-                <li class="flex items-start">
-                    <span class="particle-tag tag-laa3 mr-3 mt-1">喇 (laa3)</span>
-                    <span>通常带有<strong>「状态改变」</strong>、<strong>「宣布结束」</strong>或<strong>「不耐烦」</strong>的意味。</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="particle-tag tag-laa1 mr-3 mt-1">啦 (laa1)</span>
-                    <span>通常用于<strong>「温和提议」</strong>、<strong>「请求」</strong>、<strong>「安抚」</strong>或<strong>「随和答应」</strong>。</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="particle-tag tag-gaa3 mr-3 mt-1">㗎 (gaa3)</span>
-                    <span>通常用来<strong>「强调事实」</strong>、<strong>「反驳别人」</strong>或<strong>「解释原因」</strong>。</span>
-                </li>
-                <li class="flex items-start">
-                    <span class="particle-tag tag-aa3 mr-3 mt-1">呀 (aa3)</span>
-                    <span>通常用于<strong>「爽快答应」</strong>、<strong>「强烈情绪（如惊呼/兴奋）」</strong>或<strong>「直接响应」</strong>。</span>
-                </li>
-            </ul>
+    <h1>粤语语气助词，就等于打字时加的 Emoji 表情符号 😂🙄🥺。</h1>
+    <div class="intro">
+
+    </div>
+
+    <h2>吧 ➡️ 啦 (laa1) <button class="play-btn" onclick="playAudio('a1')" aria-label="播放粤语发音">▶ 播放</button></h2> 
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">你快一点吧！</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">你快啲啦！</span>
+            <button class="play-btn" onclick="playAudio('1')" aria-label="播放粤语发音">▶ 播放</button>
         </div>
     </div>
 
-    <script>
-        // 数据库：加入了 audioSrc 属性，指向对应的 MP3 档案路径
-        const data = [
-            {
-                word: "好", jyutping: "hou2",
-                combinations: [
-                    { text: "好喇", jp: "hou2 laa3", tag: "laa3", meaning: "妥协 / 宣布结束", example: "好喇，唔好再嘈喇。", mandarin: "好了，别再吵了。", audioSrc: "1" },
-                    { text: "好啦", jp: "hou2 laa1", tag: "laa1", meaning: "勉强答应 / 提议", example: "既然你想去，咁好啦。", mandarin: "既然你想去，那好吧。", audioSrc: "2" },
-                    { text: "好㗎", jp: "hou2 gaa3", tag: "gaa3", meaning: "强调事实 / 反驳", example: "呢只药对身体好㗎！", mandarin: "这药对身体很好的！", audioSrc: "3" },
-                    { text: "好呀", jp: "hou2 aa3", tag: "aa3", meaning: "爽快答应 / 热情", example: "今晚吃火锅？好呀！", mandarin: "今晚吃火锅？好啊！", audioSrc: "4" }
-                ]
-            },
-            {
-                word: "唔好", jyutping: "m4 hou2",
-                combinations: [
-                    { text: "唔好喇", jp: "m4 hou2 laa3", tag: "laa3", meaning: "婉拒 / 劝止", example: "夜喇，我都系唔好喇。", mandarin: "晚了，我还是算了吧。", audioSrc: "5" },
-                    { text: "唔好啦", jp: "m4 hou2 laa1", tag: "laa1", meaning: "恳求 / 温和劝阻", example: "你唔好咁嬲啦。", mandarin: "你别这么生气啦。", audioSrc: "6" },
-                    { text: "唔好㗎", jp: "m4 hou2 gaa3", tag: "gaa3", meaning: "警告 / 强调坏处", example: "空肚食甜嘢对胃唔好㗎！", mandarin: "空腹吃甜食对胃不好的！", audioSrc: "7" },
-                    { text: "唔好呀", jp: "m4 hou2 aa3", tag: "aa3", meaning: "强烈拒绝 / 惊呼", example: "你要掉咗我件玩具？唔好呀！", mandarin: "你要扔掉我的玩具？不要啊！", audioSrc: "8" }
-                ]
-            },
-            {
-                word: "得", jyutping: "dak1",
-                combinations: [
-                    { text: "得喇", jp: "dak1 laa3", tag: "laa3", meaning: "不耐烦 / 表示已完成", example: "得喇得喇！你讲咗好多次喇！", mandarin: "行了行了！你已经说了很多次了！", audioSrc: "9" },
-                    { text: "得啦", jp: "dak1 laa1", tag: "laa1", meaning: "安抚 / 随意答应", example: "放心交畀我啦，得啦。", mandarin: "放心交给我吧，没问题的。", audioSrc: "10" },
-                    { text: "得㗎", jp: "dak1 gaa3", tag: "gaa3", meaning: "给予信心 / 保证", example: "你照住呢个方法做，一定得㗎！", mandarin: "你照着这个方法做，一定行的！", audioSrc: "11" },
-                    { text: "得呀", jp: "dak1 aa3", tag: "aa3", meaning: "爽快答应 / 肯定能力", example: "听日帮我顶更？得呀！", mandarin: "明天帮我代班？可以啊！", audioSrc: "12" }
-                ]
-            },
-            {
-                word: "唔得", jyutping: "m4 dak1",
-                combinations: [
-                    { text: "唔得喇", jp: "m4 dak1 laa3", tag: "laa3", meaning: "撑不住 / 状态变差", example: "我跑咗十个圈，真系唔得喇。", mandarin: "我跑了十圈，真的不行了。", audioSrc: "13" },
-                    { text: "唔得啦", jp: "m4 dak1 laa1", tag: "laa1", meaning: "无奈放弃 / 预测失败", example: "部计算机整极都死机，睇嚟唔得啦。", mandarin: "这计算机怎么修都死机，看来是不行了。", audioSrc: "14" },
-                    { text: "唔得㗎", jp: "m4 dak1 gaa3", tag: "gaa3", meaning: "严厉禁止 / 强调规则", example: "考试出猫，绝对唔得㗎！", mandarin: "考试作弊，绝对不可以的！", audioSrc: "15" },
-                    { text: "唔得呀", jp: "m4 dak1 aa3", tag: "aa3", meaning: "强烈反对 / 焦急", example: "你一个人去咁危险，唔得呀！", mandarin: "你一个人去这么危险，不行啊！", audioSrc: "16" }
-                ]
-            },
-            {
-                word: "食", jyutping: "sik6",
-                combinations: [
-                    { text: "食喇", jp: "sik6 laa3", tag: "laa3", meaning: "动作准备开始 / 催促", example: "啲餸冻晒喇，快啲食喇！", mandarin: "菜都凉了，快点吃吧！", audioSrc: "17" },
-                    { text: "食啦", jp: "sik6 laa1", tag: "laa1", meaning: "邀请 / 劝食", example: "买咗好多蛋糕，大家随便食啦。", mandarin: "买了很多蛋糕，大家随便吃吧。", audioSrc: "18" },
-                    { text: "食㗎", jp: "sik6 gaa3", tag: "gaa3", meaning: "强调习惯 / 澄清", example: "你以为我唔食辣？我食㗎！", mandarin: "你以为我不吃辣？我吃的！", audioSrc: "19" },
-                    { text: "食呀", jp: "sik6 aa3", tag: "aa3", meaning: "肯定回应 / 兴奋", example: "有免费雪糕，你食唔食？食呀！", mandarin: "有免费冰淇淋，你吃不吃？吃啊！", audioSrc: "20" }
-                ]
-            },
-            {
-                word: "去", jyutping: "heoi3",
-                combinations: [
-                    { text: "去喇", jp: "heoi3 laa3", tag: "laa3", meaning: "准备出发 / 打发", example: "够钟喇，我去喇，拜拜。", mandarin: "时间到了，我走了，拜拜。", audioSrc: "21" },
-                    { text: "去啦", jp: "heoi3 laa1", tag: "laa1", meaning: "鼓励 / 批准", example: "既然系难得机会，你放心去啦。", mandarin: "既然是难得的机会，你放心去吧。", audioSrc: "22" },
-                    { text: "去㗎", jp: "heoi3 gaa3", tag: "gaa3", meaning: "强调意愿 / 澄清事实", example: "边个话我唔去旅行？我去㗎！", mandarin: "谁说我不去旅游？我去的！", audioSrc: "23" },
-                    { text: "去呀", jp: "heoi3 aa3", tag: "aa3", meaning: "爽快答应 / 期待", example: "今晚去唱K，你去不去？去呀！", mandarin: "今晚去唱K，你去不去？去啊！", audioSrc: "24" }
-                ]
-            }
-        ];
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">好吧，就这样决定。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">好啦，就咁决定。</span>
+            <button class="play-btn" onclick="playAudio('2')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
 
-        // 播放 MP3 的逻辑
-        let currentAudio = null;
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">早点休息吧，明天还要上班。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">早啲休息啦，听日仲要返工。</span>
+            <button class="play-btn" onclick="playAudio('3')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
 
-        function playAudio(audioSrc) {
-        if (!audioSrc) return;
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">你帮帮我吧，我真的弄不好。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">你帮下我啦，我真系搞唔掂。</span>
+            <button class="play-btn" onclick="playAudio('4')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
 
-            // 如果当前有音频正在播放，先暂停它
-            if (currentAudio) {
-                currentAudio.pause();
-                currentAudio.currentTime = 0;
-            }
-            
-            // 创建新的 Audio 对象并播放
-            const audioPath ="https://cantogo.github.io/voice/auxi_1-" + audioSrc + ".mp3";
-            currentAudio = new Audio(audioPath);
-            
-            // 处理播放错误（例如找不到档案）
-            currentAudio.play().catch(error => {
-                console.error("播放失败:", error);
-                
-                // 创建一个自定义的模态对话框来替代 alert
-                showErrorModal(`无法播放音频档案：${audioPath}<br><br>请确保您已经在网页目录下创建了 <strong>audio</strong> 文件夹，并放入了对应的 MP3 档案。`);
-            });
-        }
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">外面很冷，多穿件衣服吧。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">出面好冻，着多件衫啦。</span>
+            <button class="play-btn" onclick="playAudio('5')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
 
-        // 显示错误提示的模态框
-        function showErrorModal(message) {
-            const modalHtml = `
-                <div id="error-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div class="bg-white dark:bg-gray-800 p-6 rounded-lg max-w-sm mx-4 shadow-xl border border-gray-200 dark:border-gray-700">
-                        <h3 class="text-lg font-bold text-red-600 dark:text-red-400 mb-3"><i class="fas fa-exclamation-triangle mr-2"></i>播放失败</h3>
-                        <p class="text-gray-700 dark:text-gray-300 text-sm mb-5">${message}</p>
-                        <button onclick="document.getElementById('error-modal').remove()" class="w-full bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-medium py-2 px-4 rounded transition-colors">
-                            关闭
-                        </button>
-                    </div>
-                </div>
-            `;
-            document.body.insertAdjacentHTML('beforeend', modalHtml);
-        }
+    <h2>吧 (猜测) ➡️ 啩 (gwaa3) <button class="play-btn" onclick="playAudio('a2')" aria-label="播放粤语发音">▶ 播放</button> </h2>
 
-        const container = document.getElementById('content-grid');
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">他明天会来吧？</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">佢听日会嚟啩？</span>
+            <button class="play-btn" onclick="playAudio('6')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">明天应该不会下雨吧。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">听日应该唔会落雨啩。</span>
+            <button class="play-btn" onclick="playAudio('7')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">这个东西不会太贵吧？</span>
+        </div>        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">呢样嘢唔会太贵啩？</span>
+            <button class="play-btn" onclick="playAudio('8')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <h2>了 ➡️ 喇 (laa3) <button class="play-btn" onclick="playAudio('a3')" aria-label="播放粤语发音">▶ 播放</button> </h2>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">我吃饱了。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">我食饱喇。</span>
+            <button class="play-btn" onclick="playAudio('9')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">下雨了！快点收衣服！</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">落雨喇！快啲收衫！</span>
+            <button class="play-btn" onclick="playAudio('10')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">时间到了，我要先走了。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">够钟喇，我要走先。</span>
+            <button class="play-btn" onclick="playAudio('11')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">终于放假了，可以好好休息。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">终于放假喇，可以好好休息。</span>
+            <button class="play-btn" onclick="playAudio('12')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="sentence">
+            <span class="label">普通话</span> 
+            <span class="text-content">公交车来了，准备上车。</span>
+        </div>
+        <div class="sentence">
+            <span class="label">粤语</span> 
+            <span class="text-content">巴士嚟喇，准备上车。</span>
+            <button class="play-btn" onclick="playAudio('13')" aria-label="播放粤语发音">▶ 播放</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- 柔和的提示框 -->
+<div id="toast">找不到音频文件，请确认文件路径是否正确。</div>
+
+<script>
+    let currentAudio = null;
+    let toastTimeout = null;
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
         
-        data.forEach(group => {
-            let html = `
-                <div class="card p-5">
-                    <h2 class="text-2xl font-bold mb-4 border-b pb-2 heading-text border-line">
-                        ${group.word} <span class="text-sm example-text font-normal ml-2">(${group.jyutping})</span>
-                    </h2>
-                    <div class="space-y-4">
-            `;
-            
-            group.combinations.forEach(combo => {
-                html += `
-                    <div class="combo-box flex flex-col sm:flex-row sm:items-start justify-between p-3 rounded-lg">
-                        <div class="flex-1">
-                            <div class="flex items-center mb-1">
-                                <span class="text-lg font-bold mr-2">${combo.text}</span>
-                                <span class="particle-tag tag-${combo.tag} mr-3">${combo.jp}</span>
-                                <button onclick="playAudio('${combo.audioSrc}')" class="play-btn" title="播放发音" aria-label="播放发音">
-                                    <i class="fas fa-volume-up"></i>
-                                </button>
-                            </div>
-                            <div class="text-sm font-medium meaning-text mb-1">${combo.meaning}</div>
-                            <div class="text-sm example-text italic">粤：${combo.example}</div>
-                            <div class="mandarin-text">普：${combo.mandarin}</div>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            html += `</div></div>`;
-            container.innerHTML += html;
+        if (toastTimeout) {
+            clearTimeout(toastTimeout);
+        }
+        
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    function playAudio(filePath) {
+        // 停止当前正在播放的音频，避免声音重叠造成感官过载
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+
+        // 创建新的 Audio 对象并播放
+            const audioPath ="https://cantogo.github.io/voice/auxi_" + filePath + ".mp3";
+            currentAudio = new Audio(audioPath);
+       
+        // 尝试播放音频
+        currentAudio.play().catch(error => {
+            console.error("播放失败:", error);
+            showToast(`无法播放：请确保 ${filePath} 文件存在。`);
         });
-    </script>
+    }
+</script>
+
 
 </body></html>
-
