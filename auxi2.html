@@ -1,39 +1,34 @@
-<!DOCTYPE html><html lang="zh-Hans"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<!DOCTYPE html><html lang="zh-CN"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>⑧ 粤语语气助词</title>
 <style>
   :root {
-    color-scheme: light dark;
     --bg: #f6f4f8;
-    --card: #fdfcfe;
+    --card: #fffdfd;
+    --soft: #ece7f3;
     --text: #35313f;
-    --muted: #645e70;
-    --line: #dcd6e4;
-    --accent: #65558a;
+    --muted: #665f73;
+    --line: #d8d0e2;
+    --accent: #5f4b8b;
     --on-accent: #ffffff;
-    --soft: #ebe5f3;
-    --mark: #dcebe1;
-    --mark-text: #27483a;
-    --error-bg: #f7e9dc;
-    --error-text: #6b3f1d;
+    --error-bg: #f8e9e6;
+    --error-text: #7a3329;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1f1d26;
-      --card: #292632;
-      --text: #dedae6;
-      --muted: #aca5ba;
-      --line: #423d4f;
-      --accent: #c3b5e3;
-      --on-accent: #262130;
-      --soft: #353041;
-      --mark: #34493f;
-      --mark-text: #cfe6d9;
-      --error-bg: #46372b;
-      --error-text: #f0d3b8;
+      --bg: #1d1b24;
+      --card: #272430;
+      --soft: #332e40;
+      --text: #e2deea;
+      --muted: #b3abc1;
+      --line: #453f54;
+      --accent: #c5b5e8;
+      --on-accent: #241d35;
+      --error-bg: #432c2b;
+      --error-text: #f2c4bc;
     }
   }
 
@@ -41,35 +36,32 @@
 
   body {
     margin: 0;
+    padding: 32px 16px 64px;
     background: var(--bg);
     color: var(--text);
     font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-    font-size: 1.0625rem;
+    font-size: 18px;
     line-height: 1.8;
   }
 
-  .page {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 2.5rem 1.25rem 7rem;
-  }
+  .page { max-width: 720px; margin: 0 auto; }
 
-  h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.4; }
+  h1 { margin: 0 0 8px; font-size: 1.75rem; line-height: 1.4; }
   h2 { margin: 0; font-size: 1.25rem; line-height: 1.6; }
-  .intro { margin: 0; color: var(--muted); }
+  .intro { margin: 0 0 24px; color: var(--muted); }
 
   nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem;
-    margin: 1.5rem 0 0;
+    gap: 12px;
+    margin: 0 0 40px;
     padding: 0;
     list-style: none;
   }
 
   nav a {
     display: block;
-    padding: .5rem 1rem;
+    padding: 8px 16px;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--card);
@@ -77,93 +69,78 @@
     text-decoration: none;
   }
 
-  nav a:hover { background: var(--soft); }
+  nav a:hover { text-decoration: underline; }
 
-  section { margin-top: 3rem; scroll-margin-top: 1.5rem; }
+  section { margin-bottom: 48px; scroll-margin-top: 16px; }
 
-  .section-head, .card {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 1rem;
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 1.125rem 1.25rem;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
     border-radius: 16px;
+    background: var(--soft);
   }
 
-  .section-head { background: var(--soft); }
-  .usage { color: var(--muted); font-size: 1rem; font-weight: 400; }
-
-  .cards { margin: 1rem 0 0; padding: 0; list-style: none; }
+  .usage { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
   .card {
-    margin-top: 1rem;
+    margin-bottom: 16px;
+    padding: 20px;
     border: 1px solid var(--line);
+    border-radius: 16px;
     background: var(--card);
   }
 
-  .card p { margin: 0; }
-  .card p + p { margin-top: .75rem; }
-
-  .label {
-    display: block;
-    color: var(--muted);
-    font-size: .875rem;
-    line-height: 1.5;
+  .row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 12px;
+    margin: 0 0 8px;
   }
 
-  .yue { font-size: 1.25rem; font-weight: 600; }
-  .yue .label { font-weight: 400; }
+  .label { color: var(--muted); font-size: 0.9rem; line-height: 2; }
+  .yue { font-size: 1.15rem; font-weight: 600; }
 
   mark {
-    padding: .1em .3em;
-    border-radius: 6px;
-    background: var(--mark);
-    color: var(--mark-text);
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--soft);
+    color: var(--accent);
   }
 
   .play {
-    width: 6.5rem;
-    min-height: 48px;
-    border: 2px solid var(--accent);
+    min-width: 104px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
     border-radius: 12px;
-    background: transparent;
-    color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
     font: inherit;
     font-size: 1rem;
     cursor: pointer;
   }
 
-  .play:hover { background: var(--soft); }
-  .section-head .play:hover { background: var(--card); }
+  .card .play { margin-top: 8px; }
+  .play:hover { text-decoration: underline; }
 
-  .play.playing,
-  .section-head .play.playing {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  #message {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    left: 1rem;
-    max-width: 680px;
-    margin: 0 auto;
-    padding: .875rem 1.25rem;
+  .error {
+    padding: 16px 20px;
     border-radius: 12px;
     background: var(--error-bg);
     color: var(--error-text);
   }
 
-  #message:empty { display: none; }
+  [hidden] { display: none; }
 
   @media (max-width: 480px) {
-    .section-head, .card { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 0; }
     .play { width: 100%; }
   }
 </style>
@@ -174,181 +151,164 @@
   <header>
     <h1>⑧ 粤语语气助词</h1>
     <p class="intro">加在句末的粤语语气助词就像 Emoji 表情符号 😂🙄🥺</p>
-    <nav aria-label="本页内容">
-      <ul>
-        <li><a href="#laa1">啦 (laa1)</a></li>
-        <li><a href="#gwaa3">啩 (gwaa3)</a></li>
-        <li><a href="#laa3">喇 (laa3)</a></li>
-      </ul>
-    </nav>
   </header>
+
+  <nav aria-label="本页目录">
+    <ul>
+      <li><a href="#laa1">啦 (laa1)</a></li>
+      <li><a href="#gwaa3">啩 (gwaa3)</a></li>
+      <li><a href="#laa3">喇 (laa3)</a></li>
+    </ul>
+  </nav>
 
   <!-- 啦 laa1 -->
   <section id="laa1">
     <div class="section-head">
-      <h2>吧 ➡️ <mark>啦</mark> (laa1)<br><span class="usage">建议/请求/催促/同意/妥协</span></h2>
-      <button class="play" type="button" data-audio="audio/laa1.mp3">▶ 播放</button>
+      <div>
+        <h2>吧 ➡️ 啦 (laa1)</h2>
+        <p class="usage">建议/请求/催促/同意/妥协</p>
+      </div>
+      <button class="play" type="button" onclick="playAudio('a1')">▶ 播放</button>
     </div>
-    <ul class="cards">
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>你快一点吧！</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>你快啲<mark>啦</mark>！</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa1-1.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>好吧，就这样决定。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>好<mark>啦</mark>，就咁决定。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa1-2.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>早点休息吧，明天还要上班。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>早啲休息<mark>啦</mark>，听日仲要返工。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa1-3.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>你帮帮我吧，我真的弄不好。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>你帮下我<mark>啦</mark>，我真系搞唔掂。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa1-4.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>外面很冷，多穿件衣服吧。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>出面好冻，着多件衫<mark>啦</mark>。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa1-5.mp3">▶ 播放</button>
-      </li>
-    </ul>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>你快一点吧！</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">你快啲<mark>啦</mark>！</span></p>
+      <button class="play" type="button" onclick="playAudio('1')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>好吧，就这样决定。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">好<mark>啦</mark>，就咁决定。</span></p>
+      <button class="play" type="button" onclick="playAudio('2')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>早点休息吧，明天还要上班。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">早啲休息<mark>啦</mark>，听日仲要返工。</span></p>
+      <button class="play" type="button" onclick="playAudio('3')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>你帮帮我吧，我真的弄不好。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">你帮下我<mark>啦</mark>，我真系搞唔掂。</span></p>
+      <button class="play" type="button" onclick="playAudio('4')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>外面很冷，多穿件衣服吧。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">出面好冻，着多件衫<mark>啦</mark>。</span></p>
+      <button class="play" type="button" onclick="playAudio('5')">▶ 播放</button>
+    </div>
   </section>
 
   <!-- 啩 gwaa3 -->
   <section id="gwaa3">
     <div class="section-head">
-      <h2>吧 ➡️ <mark>啩</mark> (gwaa3)<br><span class="usage">猜测</span></h2>
-      <button class="play" type="button" data-audio="audio/gwaa3.mp3">▶ 播放</button>
+      <div>
+        <h2>吧 ➡️ 啩 (gwaa3)</h2>
+        <p class="usage">猜测</p>
+      </div>
+      <button class="play" type="button" onclick="playAudio('a2')">▶ 播放</button>
     </div>
-    <ul class="cards">
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>他明天会来吧？</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>佢听日会嚟<mark>啩</mark>？</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/gwaa3-1.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>明天应该不会下雨吧。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>听日应该唔会落雨<mark>啩</mark>。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/gwaa3-2.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>这个东西不会太贵吧？</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>呢样嘢唔会太贵<mark>啩</mark>？</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/gwaa3-3.mp3">▶ 播放</button>
-      </li>
-    </ul>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>他明天会来吧？</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">佢听日会嚟<mark>啩</mark>？</span></p>
+      <button class="play" type="button" onclick="playAudio('6')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>明天应该不会下雨吧。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">听日应该唔会落雨<mark>啩</mark>。</span></p>
+      <button class="play" type="button" onclick="playAudio('7')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>这个东西不会太贵吧？</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">呢样嘢唔会太贵<mark>啩</mark>？</span></p>
+      <button class="play" type="button" onclick="playAudio('8')">▶ 播放</button>
+    </div>
   </section>
 
   <!-- 喇 laa3 -->
   <section id="laa3">
     <div class="section-head">
-      <h2>了 ➡️ <mark>喇</mark> (laa3)</h2>
-      <button class="play" type="button" data-audio="audio/laa3.mp3">▶ 播放</button>
+      <h2>了 ➡️ 喇 (laa3)</h2>
+      <button class="play" type="button" onclick="playAudio('a3')">▶ 播放</button>
     </div>
-    <ul class="cards">
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>我吃饱了。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>我食饱<mark>喇</mark>。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa3-1.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>下雨了！快点收衣服！</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>落雨<mark>喇</mark>！快啲收衫！</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa3-2.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>时间到了，我要先走了。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>够钟<mark>喇</mark>，我要走先。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa3-3.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>终于放假了，可以好好休息。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>终于放假<mark>喇</mark>，可以好好休息。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa3-4.mp3">▶ 播放</button>
-      </li>
-      <li class="card">
-        <div>
-          <p><span class="label">普通话</span>公交车来了，准备上车。</p>
-          <p class="yue" lang="yue-Hans"><span class="label">粤语</span>巴士嚟<mark>喇</mark>，准备上车。</p>
-        </div>
-        <button class="play" type="button" data-audio="audio/laa3-5.mp3">▶ 播放</button>
-      </li>
-    </ul>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>我吃饱了。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">我食饱<mark>喇</mark>。</span></p>
+      <button class="play" type="button" onclick="playAudio('9')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>下雨了！快点收衣服！</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">落雨<mark>喇</mark>！快啲收衫！</span></p>
+      <button class="play" type="button" onclick="playAudio('10')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>时间到了，我要先走了。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">够钟<mark>喇</mark>，我要走先。</span></p>
+      <button class="play" type="button" onclick="playAudio('11')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>终于放假了，可以好好休息。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">终于放假<mark>喇</mark>，可以好好休息。</span></p>
+      <button class="play" type="button" onclick="playAudio('12')">▶ 播放</button>
+    </div>
+
+    <div class="card">
+      <p class="row"><span class="label">普通话</span><span>公交车来了，准备上车。</span></p>
+      <p class="row"><span class="label">粤语</span><span class="yue" lang="yue-Hans">巴士嚟<mark>喇</mark>，准备上车。</span></p>
+      <button class="play" type="button" onclick="playAudio('13')">▶ 播放</button>
+    </div>
   </section>
+
+  <p id="audio-error" class="error" role="alert" hidden="">找不到音频文件，请确认文件路径是否正确。</p>
 
 </main>
 
-<div id="message" role="status"></div>
-
+<!-- play audio script -->
 <script>
-  const message = document.getElementById('message');
-  let currentAudio = null;
-  let currentButton = null;
+    let currentAudio = null;
+    let toastTimeout = null;
 
-  function stop() {
-    if (currentAudio) currentAudio.pause();
-    if (currentButton) {
-      currentButton.textContent = '▶ 播放';
-      currentButton.classList.remove('playing');
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        
+        if (toastTimeout) {
+            clearTimeout(toastTimeout);
+        }
+        
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
     }
-    currentAudio = null;
-    currentButton = null;
-  }
 
-  document.querySelectorAll('.play').forEach(button => {
-    button.addEventListener('click', () => {
-      const wasPlaying = button === currentButton;
-      stop();
-      message.textContent = '';
-      if (wasPlaying) return;
+    function playAudio(filePath) {
+        // 停止当前正在播放的音频，避免声音重叠造成感官过载
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
 
-      const audio = new Audio(button.dataset.audio);
-      currentAudio = audio;
-      currentButton = button;
-      button.textContent = '■ 停止';
-      button.classList.add('playing');
-
-      const fail = () => {
-        if (audio !== currentAudio) return;
-        stop();
-        message.textContent = '找不到音频文件，请确认文件路径是否正确。';
-      };
-
-      audio.addEventListener('ended', () => {
-        if (audio === currentAudio) stop();
-      });
-      audio.addEventListener('error', fail);
-      audio.play().catch(fail);
-    });
-  });
+        // 创建新的 Audio 对象并播放
+            const audioPath ="https://cantogo.github.io/voice/auxi_" + filePath + ".mp3";
+            currentAudio = new Audio(audioPath);
+       
+        // 尝试播放音频
+        currentAudio.play().catch(error => {
+            console.error("播放失败:", error);
+            showToast(`无法播放：请确保 ${filePath} 文件存在。`);
+        });
+    }
 </script>
 
 
