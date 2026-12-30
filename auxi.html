@@ -103,6 +103,12 @@
             display: flex;
             align-items: center;
             gap: 10px;
+
+            flex-direction: row;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-right: 10px;            
+            
         }
 
         .rule-card p {
@@ -310,8 +316,10 @@
         <main>
 
             <article class="rule-card">
-                <h2>吧 (建议/请求/催促/同意/妥协) ➡️ 啦 (laa1)</h2>
-                <button class="play-btn" onclick="playAudio(this,'auxi','a1')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> 播放</button>
+                <h2>吧 (建议/请求/催促/同意/妥协)</h2>
+                <h2><span>➡️ 啦 (laa1)</span>
+                    <span><button class="play-btn" onclick="playAudio(this,'auxi','a1')"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> 播放</button></span>
+                </h2>
                 <div class="example-box">
                     <div class="example-item">
                         <div>
